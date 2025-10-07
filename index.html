@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treevah Internship Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo h1 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .checkbox-group {
+            margin-bottom: 15px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        
+        .checkbox-item:hover {
+            background: #f8f9ff;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 3px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        
+        .checkbox-item label {
+            cursor: pointer;
+            color: #444;
+            line-height: 1.5;
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+            font-family: inherit;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .btn:hover:not(:disabled) {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .btn-back {
+            background: #6c757d;
+        }
+        
+        .btn-back:hover {
+            background: #5a6268;
+        }
+        
+        .time-slots {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .time-slot {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .time-slot:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .time-slot input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+        
+        .time-slot.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .success-message .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .success-message h2 {
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+        
+        .success-message p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>🌱 Treevah</h1>
+            <p>Internship Application Form</p>
+        </div>
+
+        <!-- Page 1: Conditions -->
+        <div class="page active" id="page1">
+            <h2>Internship Terms & Conditions</h2>
+            <p style="color: #666; margin-bottom: 25px;">Please review and confirm all conditions before proceeding:</p>
+            
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check1" onchange="checkAllConditions()">
+                    <label for="check1">I understand this is an <strong>unpaid internship</strong>.</label>
+                </div>
+                
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check2" onchange="checkAllConditions()">
+                    <label for="check2">I can commit to <strong>36 hours per week</strong> and remain responsive (essentially on call).</label>
+                </div>
+                
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check3" onchange="checkAllConditions()">
+                    <label for="check3">I'm comfortable working in a <strong>fast-paced startup environment</strong>.</label>
+                </div>
+                
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check4" onchange="checkAllConditions()">
+                    <label for="check4">I do <strong>not have other major commitments</strong> during the summer or fall.</label>
+                </div>
+                
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check5" onchange="checkAllConditions()">
+                    <label for="check5">I can follow the schedule (Central Time): <strong>Mon-Thu: 8 AM-12 PM & 1-5 PM, Fri: 8 AM-12 PM</strong>.</label>
+                </div>
+                
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check6" onchange="checkAllConditions()">
+                    <label for="check6">If I'm in the Pacific Time Zone, I can <strong>consistently start early</strong> to match this schedule.</label>
+                </div>
+                
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check7" onchange="checkAllConditions()">
+                    <label for="check7">I understand the internship runs <strong>through December 31, 2025</strong>.</label>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn" id="nextBtn1" onclick="goToPage(2)" disabled>Next: Availability →</button>
+            </div>
+        </div>
+
+        <!-- Page 2: Personal Info & Availability -->
+        <div class="page" id="page2">
+            <h2>Your Information</h2>
+            
+            <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" required placeholder="John Doe">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" required placeholder="john@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="timezone">Your Time Zone *</label>
+                <select id="timezone" required>
+                    <option value="">Select your timezone</option>
+                    <option value="Pacific Time (PT)">Pacific Time (PT)</option>
+                    <option value="Mountain Time (MT)">Mountain Time (MT)</option>
+                    <option value="Central Time (CT)">Central Time (CT)</option>
+                    <option value="Eastern Time (ET)">Eastern Time (ET)</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="availability">Days Available Next Week *</label>
+                <textarea id="availability" required placeholder="e.g., Monday, Tuesday, Friday"></textarea>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn btn-back" onclick="goToPage(1)">← Back</button>
+                <button class="btn" onclick="goToPage(3)">Next: Interview Slots →</button>
+            </div>
+        </div>
+
+        <!-- Page 3: Interview Time Slots -->
+        <div class="page" id="page3">
+            <h2>Select Interview Time Slots</h2>
+            <p style="color: #666; margin-bottom: 15px;">Choose <strong>THREE preferred time slots</strong> (all times in Central Time):</p>
+            
+            <div class="note">
+                📍 Maximum 3 slots can be selected
+            </div>
+
+            <div class="time-slots">
+                <div class="time-slot" onclick="toggleSlot(this)">
+                    <input type="checkbox" class="slot-check" value="Monday: 8:00 AM - 12:00 PM">
+                    <span><strong>Monday:</strong> 8:00 AM - 12:00 PM</span>
+                </div>
+                <div class="time-slot" onclick="toggleSlot(this)">
+                    <input type="checkbox" class="slot-check" value="Monday: 8:00 PM - 10:00 PM">
+                    <span><strong>Monday:</strong> 8:00 PM - 10:00 PM</span>
+                </div>
+                <div class="time-slot" onclick="toggleSlot(this)">
+                    <input type="checkbox" class="slot-check" value="Tuesday: 8:00 AM - 9:00 AM">
+                    <span><strong>Tuesday:</strong> 8:00 AM - 9:00 AM</span>
+                </div>
+                <div class="time-slot" onclick="toggleSlot(this)">
+                    <input type="checkbox" class="slot-check" value="Tuesday: 5:00 PM - 10:00 PM">
+                    <span><strong>Tuesday:</strong> 5:00 PM - 10:00 PM</span>
+                </div>
+                <div class="time-slot" onclick="toggleSlot(this)">
+                    <input type="checkbox" class="slot-check" value="Wednesday: 8:00 AM - 12:00 PM">
+                    <span><strong>Wednesday:</strong> 8:00 AM - 12:00 PM</span>
+                </div>
+                <div class="time-slot" onclick="toggleSlot(this)">
+                    <input type="checkbox" class="slot-check" value="Wednesday: 8:00 PM - 10:00 PM">
+                    <span><strong>Wednesday:</strong> 8:00 PM - 10:00 PM</span>
+                </div>
+                <div class="time-slot" onclick="toggleSlot(this)">
+                    <input type="checkbox" class="slot-check" value="Thursday: 8:00 AM - 12:00 PM">
+                    <span><strong>Thursday:</strong> 8:00 AM - 12:00 PM</span>
+                </div>
+                <div class="time-slot" onclick="toggleSlot(this)">
+                    <input type="checkbox" class="slot-check" value="Thursday: 8:00 PM - 10:00 PM">
+                    <span><strong>Thursday:</strong> 8:00 PM - 10:00 PM</span>
+                </div>
+                <div class="time-slot" onclick="toggleSlot(this)">
+                    <input type="checkbox" class="slot-check" value="Friday: 8:00 AM - 9:00 AM">
+                    <span><strong>Friday:</strong> 8:00 AM - 9:00 AM</span>
+                </div>
+                <div class="time-slot" onclick="toggleSlot(this)">
+                    <input type="checkbox" class="slot-check" value="Friday: 5:00 PM - 10:00 PM">
+                    <span><strong>Friday:</strong> 5:00 PM - 10:00 PM</span>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn btn-back" onclick="goToPage(2)">← Back</button>
+                <button class="btn" id="submitBtn" onclick="submitForm()">Submit Application ✓</button>
+            </div>
+        </div>
+
+        <!-- Page 4: Success -->
+        <div class="page" id="page4">
+            <div class="success-message">
+                <div class="icon">✅</div>
+                <h2>Application Submitted!</h2>
+                <p>Thank you for completing your application. We've received your information and will be in touch soon to schedule your interview.</p>
+                <p style="margin-top: 20px;"><strong>The Treevah Team 🌿</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Google Apps Script Web App URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxWuLml9hOOg04FRh8huWdxmFyQnVR67tM-d4GtRh-_PE1D01qrv2T-iBMmLgFa4Nic/exec';
+
+        function checkAllConditions() {
+            const allChecked = Array.from({length: 7}, (_, i) => 
+                document.getElementById(`check${i + 1}`).checked
+            ).every(checked => checked);
+            
+            document.getElementById('nextBtn1').disabled = !allChecked;
+        }
+
+        function goToPage(pageNum) {
+            // Validation for page 2
+            if (pageNum === 3) {
+                const name = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const timezone = document.getElementById('timezone').value;
+                const availability = document.getElementById('availability').value.trim();
+                
+                if (!name || !email || !timezone || !availability) {
+                    alert('Please fill in all required fields before proceeding.');
+                    return;
+                }
+                
+                if (!email.includes('@')) {
+                    alert('Please enter a valid email address.');
+                    return;
+                }
+            }
+            
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(`page${pageNum}`).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleSlot(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            const checkedCount = document.querySelectorAll('.slot-check:checked').length;
+            
+            if (!checkbox.checked && checkedCount >= 3) {
+                alert('You can only select up to 3 time slots.');
+                return;
+            }
+            
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('selected', checkbox.checked);
+        }
+
+        function submitForm() {
+            // Validate time slots
+            const selectedSlots = Array.from(document.querySelectorAll('.slot-check:checked'))
+                .map(cb => cb.value);
+            
+            if (selectedSlots.length !== 3) {
+                alert('Please select exactly 3 interview time slots.');
+                return;
+            }
+
+            // Collect all data
+            const formData = {
+                timestamp: new Date().toISOString(),
+                fullName: document.getElementById('fullName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                timezone: document.getElementById('timezone').value,
+                daysAvailable: document.getElementById('availability').value.trim(),
+                interviewSlot1: selectedSlots[0] || '',
+                interviewSlot2: selectedSlots[1] || '',
+                interviewSlot3: selectedSlots[2] || '',
+                allConditionsAccepted: 'Yes'
+            };
+
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+
+            // Create a hidden form to submit data
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = GOOGLE_SCRIPT_URL;
+            form.target = 'hidden_iframe';
+            form.style.display = 'none';
+
+            // Add all form data as hidden inputs
+            for (const [key, value] of Object.entries(formData)) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = key;
+                input.value = value;
+                form.appendChild(input);
+            }
+
+            // Create hidden iframe
+            let iframe = document.getElementById('hidden_iframe');
+            if (!iframe) {
+                iframe = document.createElement('iframe');
+                iframe.name = 'hidden_iframe';
+                iframe.id = 'hidden_iframe';
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+            }
+
+            // Submit form
+            document.body.appendChild(form);
+            form.submit();
+
+            // Show success page after short delay
+            setTimeout(() => {
+                goToPage(4);
+                document.body.removeChild(form);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
